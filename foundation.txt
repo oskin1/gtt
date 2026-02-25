@@ -1,0 +1,50 @@
+Spaces:          A, B, ...
+Product:         [A , B]                    -- meet (∧)
+Coproduct:       [A | B]                    -- join (∨)
+Unit:            Unit                       -- top (⊤)
+Void:            Void                       -- bottom (⊥)
+Subspace:        X :: S                     -- X ≤ S
+Definition:      J := expr                  -- transparent equation
+Constraint:      S where P                  -- constrained subspace
+Arrow:           A => B                     -- derived: constrained spacetime
+Composition:     f . g                      -- derived: spacetime concatenation
+                 valid when output(f) ≤ input(g)
+
+Lattice laws:
+  commutative, associative, idempotent for both [,] and [|]
+  [A , [B | C]] = [[A , B] | [A , C]]      -- distributive
+  [A | [B , C]] = [[A | B] , [A | C]]      -- distributive
+  [A , [A | B]] = A                         -- absorption
+  [A | [A , B]] = A                         -- absorption
+  [A , Unit] = A                            -- product identity
+  [A | Void] = A                            -- coproduct identity
+  [A , Void] = Void                         -- annihilation
+  [A | Unit] = Unit                         -- annihilation
+
+Fixpoint:
+  J := F(J) exists when F is monotone (guaranteed by lattice structure)
+
+Subspace and lattice:
+  X :: S  ⟹  [X | S] = S                  -- X ≤ S
+  X :: S  ⟹  [X , S] = X                  -- X ≤ S
+
+Coproduct collapse:
+  [A | A] = A
+
+Product collapse:
+  [A , A] = A
+
+Structural equivalence:
+  A => B . B => C  ~  A => C
+
+Constraint interaction (P meets Q):
+
+1. Conjunction:       P && Q (the combined constraint)
+2. Satisfiability:    is P && Q satisfiable?
+3. Implication:       does P => Q? does Q => P?
+
+Results:
+  P && Q satisfiable, P => Q:    Q is redundant, effective constraint is P
+  P && Q satisfiable, Q => P:    P is redundant, effective constraint is Q  
+  P && Q satisfiable, neither:   both needed, effective constraint is P && Q
+  P && Q unsatisfiable:          empty intersection (Void or invalid composition)
